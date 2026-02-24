@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 8 ферзей — сравнение алгоритмов</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Решатель задачи 8 ферзей</h1>
+        <p class="description">Найдите все позиции, где 8 ферзей можно разместить на доске так, чтобы они не атаковали друг друга</p>
+        
+        <div class="controls">
+            <button id="solveV1" class="btn btn-primary">Версия 1: Полный перебор</button>
+            <button id="solveV2" class="btn btn-primary">Версия 2: Бэктрекинг</button>
+            <button id="solveV3" class="btn btn-primary">Версия 3: Битовые маски</button>
+            <button id="solveAll" class="btn btn-success">Сравнить все версии</button>
+            <button id="clearResults" class="btn btn-secondary">Очистить</button>
+        </div>
+
+        <div class="algorithm-info-section">
+            <h2>Детали алгоритмов</h2>
+            <div class="algorithm-cards">
+                <div class="algo-card" data-algo="v1">
+                    <div class="algo-header">
+                        <h3>🔍 Алгоритм полного перебора</h3>
+                        <span class="complexity-badge">O(8^8)</span>
+                    </div>
+                    <div class="algo-content">
+                        <div class="algo-section">
+                            <h4>Как работает</h4>
+                            <p>Генерирует все возможные расстановки 8 ферзей на доске (по одному на ряд), затем проверяет каждую полную конфигурацию на наличие атак между ферзями. Этот исчерпывающий подход гарантирует нахождение всех решений, но проверяет множество недопустимых конфигураций.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Исторический контекст</h4>
+                            <p>Полный перебор — старейший алгоритмический подход, восходящий к ранним вычислениям. Сама задача 8 ферзей была впервые поставлена шахматистом Максом Беццелем в 1848 году. Ранние компьютерные решения в 1950-х годах использовали полный перебор из-за более простых моделей программирования.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Применение в реальном мире</h4>
+                            <ul>
+                                <li><strong>Взлом паролей:</strong> Перебор всех возможных комбинаций</li>
+                                <li><strong>Криптоанализ:</strong> Взлом слабого шифрования путем проверки всех ключей</li>
+                                <li><strong>Игровой ИИ:</strong> Оценка всех возможных ходов в простых играх</li>
+                                <li><strong>Тестирование:</strong> Исчерпывающая проверка входных данных в малых доменах</li>
+                                <li><strong>Оптимизация:</strong> Поиск глобального оптимума в малых пространствах поиска</li>
+                            </ul>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Плюсы и минусы</h4>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <strong>✓ Плюсы:</strong>
+                                    <ul>
+                                        <li>Прост в реализации и понимании</li>
+                                        <li>Гарантированно находит все решения</li>
+                                        <li>Не требует сложных структур данных</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <strong>✗ Минусы:</strong>
+                                    <ul>
+                                        <li>Крайне медленный для больших задач</li>
+                                        <li>Тратит время на недопустимые конфигурации</li>
+                                        <li>Высокое использование памяти</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-card" data-algo="v2">
+                    <div class="algo-header">
+                        <h3>🔙 Алгоритм с возвратом (Backtracking)</h3>
+                        <span class="complexity-badge">O(N!)</span>
+                    </div>
+                    <div class="algo-content">
+                        <div class="algo-section">
+                            <h4>Как работает</h4>
+                            <p>Строит решения инкрементально, размещая по одному ферзю за раз. После каждого размещения проверяет, допустима ли позиция. Если обнаружен конфликт, немедленно отказывается от этого пути (возврат) и пробует следующий вариант. Эта отсечка резко сокращает пространство поиска.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Исторический контекст</h4>
+                            <p>Backtracking был формализован Д.Х. Лемером в 1950-х и популяризирован Соломоном Голомбом в 1960-х. Он стал фундаментальной техникой в искусственном интеллекте и задачах удовлетворения ограничений. Алгоритм является формой поиска в глубину с отсечением.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Применение в реальном мире</h4>
+                            <ul>
+                                <li><strong>Решатели судоку:</strong> Заполнение ячеек с соблюдением ограничений</li>
+                                <li><strong>Кроссворды:</strong> Размещение слов, соответствующих пересекающимся шаблонам</li>
+                                <li><strong>Планирование маршрутов:</strong> Поиск путей с ограничениями (GPS-навигация)</li>
+                                <li><strong>Планирование ресурсов:</strong> Назначение задач без конфликтов</li>
+                                <li><strong>Проектирование схем:</strong> Размещение компонентов без помех</li>
+                                <li><strong>Оптимизация компилятора:</strong> Распределение регистров при генерации кода</li>
+                                <li><strong>Программирование с ограничениями:</strong> Решение CSP-задач в ИИ</li>
+                            </ul>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Плюсы и минусы</h4>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <strong>✓ Плюсы:</strong>
+                                    <ul>
+                                        <li>Намного быстрее полного перебора</li>
+                                        <li>Отсекает недопустимые пути рано</li>
+                                        <li>Эффективен по памяти (хранит только текущий путь)</li>
+                                        <li>Легко понять и реализовать</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <strong>✗ Минусы:</strong>
+                                    <ul>
+                                        <li>Все еще исследует много тупиков</li>
+                                        <li>Рекурсивные вызовы добавляют накладные расходы</li>
+                                        <li>Не оптимален для всех задач с ограничениями</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algo-card" data-algo="v3">
+                    <div class="algo-header">
+                        <h3>⚡ Битовая оптимизация</h3>
+                        <span class="complexity-badge">O(N!) + O(1) проверки</span>
+                    </div>
+                    <div class="algo-content">
+                        <div class="algo-section">
+                            <h4>Как работает</h4>
+                            <p>Использует битовые операции для представления атакованных позиций. Каждый бит в целом числе представляет столбец или диагональ. Битовые операции (AND, OR, сдвиги) проверяют конфликты за константное время. Это устраняет поиск в массивах и сокращает память до трех целых чисел, отслеживающих столбцы и диагонали.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Исторический контекст</h4>
+                            <p>Техники битовых манипуляций появились в 1960-70-х годах, когда память была крайне ограничена. Мартин Ричардс опубликовал оптимизированное решение N-ферзей с использованием битовых операций в 1997 году. Эти техники фундаментальны в системном программировании, встроенных системах и соревновательном программировании.</p>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Применение в реальном мире</h4>
+                            <ul>
+                                <li><strong>Шахматные движки:</strong> Stockfish и другие движки используют битборды для позиций фигур</li>
+                                <li><strong>Сетевая маршрутизация:</strong> Маскирование IP-адресов и расчеты подсетей</li>
+                                <li><strong>Графическая обработка:</strong> Манипуляция пикселями и смешивание цветов</li>
+                                <li><strong>Алгоритмы сжатия:</strong> Кодирование Хаффмана, сжатие LZW</li>
+                                <li><strong>Криптография:</strong> Быстрые XOR-операции в шифровании</li>
+                                <li><strong>Индексирование баз данных:</strong> Битовые индексы для быстрых запросов</li>
+                                <li><strong>Встроенные системы:</strong> Управление оборудованием через битовые флаги</li>
+                                <li><strong>Разработка игр:</strong> Обнаружение столкновений, управление состоянием</li>
+                            </ul>
+                        </div>
+                        <div class="algo-section">
+                            <h4>Плюсы и минусы</h4>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <strong>✓ Плюсы:</strong>
+                                    <ul>
+                                        <li>Самое быстрое время выполнения</li>
+                                        <li>Минимальное использование памяти (3 целых числа)</li>
+                                        <li>O(1) проверка конфликтов</li>
+                                        <li>Кэш-дружественные операции</li>
+                                        <li>Хорошо масштабируется на большие доски</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <strong>✗ Минусы:</strong>
+                                    <ul>
+                                        <li>Сложнее понять</li>
+                                        <li>Труднее отлаживать</li>
+                                        <li>Требует знания битовых манипуляций</li>
+                                        <li>Ограничен размером целого числа (32/64 бита)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="benchmark-controls">
+            <div class="benchmark-field">
+                <label for="benchmarkRuns">Запуски бенчмарка</label>
+                <input id="benchmarkRuns" type="number" min="3" max="200" value="20">
+            </div>
+            <div class="benchmark-field">
+                <label for="benchmarkWarmups">Прогрев</label>
+                <input id="benchmarkWarmups" type="number" min="0" max="50" value="5">
+            </div>
+            <button id="benchmarkAll" class="btn btn-accent">Запустить бенчмарк</button>
+            <div class="benchmark-hint">Прогрев не учитывается. Используется высокоточное измерение времени для стабильных результатов.</div>
+        </div>
+
+        <div id="review" class="result-card review-card">
+            <div class="review-header">
+                <h3>Код-ревью: учебные заметки</h3>
+                <div class="review-controls">
+                    <button id="reviewExpandAll" class="btn btn-secondary">Развернуть всё</button>
+                    <button id="reviewCollapseAll" class="btn btn-secondary">Свернуть всё</button>
+                    <label class="review-filter">
+                        <input id="reviewImportantOnly" type="checkbox">
+                        Только важное
+                    </label>
+                </div>
+            </div>
+            <div class="review-meta">Пункты написаны для обучения: что хорошо, что можно улучшить и почему это важно.</div>
+            <div id="reviewContent" class="review-content"></div>
+        </div>
+
+        <div id="results" class="results"></div>
+        
+        <div id="solutions" class="solutions-container"></div>
+    </div>
+
+    <script src="solver-v1.js"></script>
+    <script src="solver-v2.js"></script>
+    <script src="solver-v3.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
